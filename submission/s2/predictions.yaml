@@ -1,0 +1,22 @@
+# Section 2 · write this BEFORE `python run.py s2 matrix`. The run records when this file was saved.
+# check local suggests a worker count. Choose n_workers below before you predict.
+# matrix uses this count; an explicit --n must match it. Do not edit after measuring.
+# A number and one sentence of why. Wrong predictions cost nothing; missing reasoning does.
+n_workers: 8
+# Estimates before measurement, suggested with AI assistance; assume CPython with GIL enabled
+# and working executors after fixing the starter bugs. Speed-up = sequential time / mode time.
+w1_route_cost:
+  threads: 0.9
+  processes: 3.0
+  async: 1.0
+  why: "Với giả định GIL đang bật, W1 là CPU-bound bằng Python thuần nên threads không chạy song song phần tính toán và có thêm overhead; 8 processes có thể tận dụng nhiều core nhưng tốn thời gian spawn và phân phối chỉ 16 task; async gọi hàm CPU trực tiếp nên vẫn tính tuần tự."
+w2_checksum:
+  threads: 3.0
+  processes: 2.0
+  async: 1.0
+  why: "W2 gọi hashlib.sha256 với block 1 MB nên nhả GIL trong phần tính toán C, cho phép threads chạy song song nhưng speed-up bị giới hạn bởi core và tài nguyên máy; processes cũng song song nhưng chịu thêm chi phí spawn cho chỉ 16 task; async trong harness gọi hàm CPU đồng bộ nên không tạo song song."
+w3_remote_call:
+  threads: 7.0
+  processes: 4.0
+  async: 7.5
+  why: "W3 chủ yếu chờ IO 60 ms nên 8 threads hoặc 8 coroutine có thể chồng lấp thời gian chờ và tiến gần speed-up 8; processes cũng chồng lấp IO nhưng tốn chi phí khởi động và giao tiếp, còn async dự kiến gần mức lý tưởng nhờ không tạo process và giới hạn 8 yêu cầu đồng thời."
