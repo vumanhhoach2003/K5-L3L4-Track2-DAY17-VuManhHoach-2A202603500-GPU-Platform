@@ -58,7 +58,33 @@ def policy_queue(obs: Obs, mem: dict) -> int:
       * a burst that lasts less than one cold start
       * scaling down too eagerly, then paying the cold start again
     """
-    raise NotImplementedError("TODO: section 2, stage 6")
+    current = obs.ready + obs.starting
+    capacity = max(obs.capacity, 1e-9)
+    previous = mem.get("previous")
+    # This IO workload uses about 15% CPU at full occupancy. CPU is used
+    # only to estimate service rate; queue growth remains the scale signal.
+    service_rate = obs.ready * capacity * min(1.0, max(0.0, obs.cpu) / 0.15)
+    if previous is None:
+        incoming = service_rate
+    else:
+        last_t, last_waiting = previous
+        elapsed = max(1e-9, obs.t - last_t)
+        incoming = max(0.0, service_rate + (obs.waiting - last_waiting) / elapsed)
+    mem["previous"] = (obs.t, obs.waiting)
+    rate = 0.5 * incoming + 0.5 * mem.get("arrival_rate", incoming)
+    mem["arrival_rate"] = rate
+
+    # Clear backlog over a cold-start horizon while leaving 20% capacity
+    # spare. The recommendation is TOTAL workers, including starting ones.
+    horizon = max(DECIDE_EVERY, obs.cold_s)
+    desired = math.ceil((rate + obs.waiting / horizon) / (capacity * 0.8))
+    desired = max(MIN_WORKERS, min(MAX_WORKERS, desired))
+    history = mem.setdefault("recommendations", [])
+    history.append((obs.t, desired))
+    history[:] = [(t, d) for t, d in history if obs.t - t <= horizon]
+    if desired < current:
+        desired = max(d for _, d in history)
+    return desired
 
 
 POLICIES = {"cpu": policy_cpu, "queue": policy_queue}
