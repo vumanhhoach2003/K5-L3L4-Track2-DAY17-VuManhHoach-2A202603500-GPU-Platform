@@ -1,0 +1,110 @@
+{
+  "time": 1796138398.1199787,
+  "matrix": {
+    "n": 8,
+    "seconds": {
+      "w1/sequential": 1.3206801000005726,
+      "w1/threads": 1.3246894999992946,
+      "w1/processes": 0.812457699999868,
+      "w1/async": 1.3040427000005366,
+      "w2/sequential": 1.3447359000001597,
+      "w2/threads": 0.20861169999989215,
+      "w2/processes": 0.6030752999995457,
+      "w2/async": 1.3680420000000595,
+      "w3/sequential": 7.032729299999119,
+      "w3/threads": 0.8630391999995481,
+      "w3/processes": 1.3133371000003535,
+      "w3/async": 0.8838636999998926
+    },
+    "time": 1796137804.4166162,
+    "fingerprint": {
+      "python": "3.15.2",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 12,
+      "node_hash": "35e1d2c6dc46",
+      "time": 1796137804.520191,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver": "617.42",
+        "memory": "6144 MiB",
+        "uuid_hash": "0d163326d30e"
+      },
+      "torch": null
+    },
+    "predictions_sha": "9a7ca0bab890e219",
+    "predictions_mtime": 1796118209.434075
+  },
+  "scale_w1_processes": {
+    "w": "w1",
+    "mode": "processes",
+    "seconds": {
+      "1": 1.4585047999999006,
+      "2": 0.9339663999999175,
+      "4": 0.6621998000000531,
+      "8": 0.6666513000000123
+    },
+    "time": 1796138110.3405604,
+    "fingerprint": {
+      "python": "3.15.2",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 12,
+      "node_hash": "35e1d2c6dc46",
+      "time": 1796138110.4543953,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "driver": "617.42",
+        "memory": "6144 MiB",
+        "uuid_hash": "0d163326d30e"
+      },
+      "torch": null
+    }
+  },
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "0": 1513,
+      "1": 1485,
+      "2": 1464,
+      "3": 1538
+    },
+    "per_worker_s": {
+      "0": 0.8770861000002697,
+      "1": 0.863024299999779,
+      "2": 0.8493125999993936,
+      "3": 0.9183477000005951
+    },
+    "wall_s": 1.3438296000003902,
+    "imbalance": 1.0253333333333334,
+    "time": 1796138114.773005
+  },
+  "autoscale_cpu_sim": {
+    "seed": 1667,
+    "cold_s": 0.2088631029996577,
+    "p95_wait_s": 204,
+    "slo_violation_rate": 0.9509761388286334,
+    "worker_seconds": 290.0,
+    "late_task_seconds": 227372.0,
+    "cost": 45764.4,
+    "scale_changes": 0,
+    "served": 2305,
+    "time": 1796138397.4311981
+  },
+  "autoscale_queue_sim": {
+    "seed": 1667,
+    "cold_s": 0.2088631029996577,
+    "p95_wait_s": 1,
+    "slo_violation_rate": 0.0,
+    "worker_seconds": 460.0,
+    "late_task_seconds": 0.0,
+    "cost": 460.0,
+    "scale_changes": 9,
+    "served": 2305,
+    "time": 1796138397.8161995
+  }
+}

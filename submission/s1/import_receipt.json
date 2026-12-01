@@ -1,0 +1,21 @@
+{
+  "archive": "S1_evidence_20261201_151738.zip",
+  "archive_sha256": "d201a5a7102fadb2d251319bcf5c20fc9c34a5fb6020fbd5d5a33802ed5bbb48",
+  "files": {
+    "results/env.json": "d4da6c4e1a6ddf217c463e44112e963278401c34a9c44d04c2c4d8ae70059713",
+    "results/s1.json": "118b447626a147d381ed379c9970f6c9be6c829387fdc61268cc036bbb171146",
+    "submission/student.txt": "722d09e6d06a3a17034066db4ed06e535c1a12186408d4d72a8876f99c0e0ee1",
+    "results/s1/bench_deferred_loss.json": "764253ee0f48a1f86dcf839a362c6438b7951a616f0ca9705be4dea3e82506a9",
+    "results/s1/bench_infer_batch64.json": "5f44b892f99ee53b8fdfdd989e3bdbadc7c3075cdc7151a853495b32b0d9d158",
+    "results/s1/bench_workers2.json": "e14b641523bff4ea89a48470fefd9b16808eb36df638306960023bc26e6d5753",
+    "results/s1/bench_workers0_control.json": "3e64e71ab19619fc3213e613ff34f3ea605ad8582ee36037269d9d477978fcbf",
+    "results/s1/bench_baseline.json": "60c912056491e30fee4956968d0b8bbdd4c14d866c0def02c320d814f1f3054b",
+    "results/s1/profile_baseline_summary.json": "023a0ac7a9ec75f424c3013aeed50bab81b7d9744a83536e1e886db992cbd04d",
+    "submission/s1/code_snapshots/workers0_control.py": "39106c29a962b173640832bd4b0aa0ab3c0cc8195ab8cc3884173b3a24656399",
+    "submission/s1/code_snapshots/infer_batch64.py": "604becfe4ad739379bb8f87f30c301bce7816a84a0ab779dca1d100aadc8bd04",
+    "submission/s1/code_snapshots/deferred_loss.py": "be61d4b911c5da2e29096cda28ddedb13ef39155f663aafcfda685494491805f",
+    "submission/s1/code_snapshots/workers2.py": "65dcbf5c316b1cb34869b6203422d2b684f82e4168e3cd2bc44cc698a796dc5c",
+    "submission/s1/code_snapshots/baseline.py": "39106c29a962b173640832bd4b0aa0ab3c0cc8195ab8cc3884173b3a24656399",
+    "lab/s1/pipeline.py": "be61d4b911c5da2e29096cda28ddedb13ef39155f663aafcfda685494491805f"
+  }
+}

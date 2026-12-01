@@ -1,0 +1,11 @@
+{
+  "source": "bench_deferred_loss.json",
+  "gpu": "Tesla T4",
+  "valid": true,
+  "X_gpu_img_s": 2471.675339029059,
+  "batch": 64,
+  "p50_ms": 4.549389500198231,
+  "p95_ms": 6.296886150130376,
+  "T_cold_s": 0.2088631029996577,
+  "time": 1796138258.8638144
+}
