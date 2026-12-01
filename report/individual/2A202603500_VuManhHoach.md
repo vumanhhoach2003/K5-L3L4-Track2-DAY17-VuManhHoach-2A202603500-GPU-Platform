@@ -6,8 +6,9 @@ Báo cáo trình bày quá trình đo và tối ưu pipeline GPU, thực nghiệ
 
 - Họ và tên: Vũ Mạnh Hoạch.
 - MSSV: 2A202603500.
-- Bài lab: K5, L3/L4, Track 2, Day17. Mã lớp cụ thể và email chưa được cung cấp nên không suy đoán.
-- [Repo cá nhân](https://github.com/vumanhhoach2003/K5-L3L4-Track2-DAY17-VuManhHoach-2A202603500-GPU-Platform).
+- Lớp: L3A
+- Email: 26ai.hoachvm@vinuni.edu.vn
+- Repo cá nhân: https://github.com/vumanhhoach2003/K5-L3L4-Track2-DAY17-VuManhHoach-2A202603500-GPU-Platform.
 - Ngày đo ghi nhận: 2026-12-01. Ngày học và deadline chính thức theo lịch lớp/LMS.
 - S1: Colab Tesla T4, Python 3.13.16, PyTorch 2.14.1+cu130; xem [env.json](../../results/env.json).
 - S2: Windows 11, Python 3.15.2, 12 CPU logic; xem [local.json](../../results/local.json).
