@@ -4,14 +4,14 @@
 
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
+- Họ và tên: Vũ Mạnh Hoạch
+- MSSV: 2A202603500
 - Lớp:
 - Email:
-- Link repo bài nộp:
+- Link repo bài nộp: https://github.com/vumanhhoach2003/K5-L3L4-Track2-DAY17-VuManhHoach-2A202603500-GPU-Platform
 - Ngày học Day17 theo lịch lớp:
-- Môi trường S1 và laptop S2:
-- Nguồn S1: số đo GPU của mình hoặc fixture dự phòng; ghi rõ lựa chọn và lý do.
+- Môi trường S1 và laptop S2: Colab Tesla T4 / Python 3.13.16; laptop Windows 11 / Python 3.15.2. Xem results/env.json và results/local.json.
+- Nguồn S1: gói bằng chứng Colab S1_evidence_20261201_151738.zip do học viên cung cấp, đã nhập nguyên vẹn; không dùng fixture dự phòng.
 
 ## 2. Tóm tắt cách làm
 

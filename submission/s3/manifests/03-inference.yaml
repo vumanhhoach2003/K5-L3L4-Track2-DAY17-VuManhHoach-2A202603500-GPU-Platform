@@ -1,0 +1,61 @@
+# Design only: requires NVIDIA device plugin/drivers, a populated model PVC,
+# a durable broker, and a built image implementing the endpoint contract.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-inference
+  namespace: parcel-lab
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 0, maxUnavailable: 1}
+  selector:
+    matchLabels: {app: parcel-inference}
+  template:
+    metadata:
+      labels: {app: parcel-inference}
+    spec:
+      terminationGracePeriodSeconds: 30
+      # This selector targets a GKE T4 node pool; adapt for other clusters.
+      nodeSelector:
+        cloud.google.com/gke-accelerator: nvidia-tesla-t4
+      containers:
+        - name: model
+          image: registry.example.invalid/parcel/inference:lab17
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: parcel-config}
+          resources:
+            requests: {cpu: "2", memory: "2Gi", nvidia.com/gpu: 1}
+            limits: {cpu: "2", memory: "4Gi", nvidia.com/gpu: 1}
+          volumeMounts:
+            - {name: model, mountPath: /models/parcel, readOnly: true}
+          # /readyz MUST stay non-2xx until checkpoint verification, model load
+          # and a GPU warm-up inference succeed. This needs app implementation.
+          startupProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 2
+            failureThreshold: 150
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /livez, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+      volumes:
+        - name: model
+          persistentVolumeClaim: {claimName: parcel-model}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcel-inference
+  namespace: parcel-lab
+spec:
+  selector: {app: parcel-inference}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

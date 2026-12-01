@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: parcel-lab
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parcel-config
+  namespace: parcel-lab
+data:
+  MAX_BATCH_SIZE: "64"
+  MAX_BATCH_WAIT_MS: "20"
+  REQUEST_DEADLINE_MS: "200"
+  MODEL_VERSION: "resnet18-lab-deferred-loss"
+  MAX_IMAGE_BYTES: "1048576"
+  # Design contract: provision a durable broker separately. No credentials here.
+  BROKER_HOST: "broker.parcel-lab.svc.cluster.local"
+  MODEL_PATH: "/models/parcel/model.pt"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: parcel-model
+  namespace: parcel-lab
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 1Gi
+  # Requires a provisioned RWX storage class and a verified checkpoint.

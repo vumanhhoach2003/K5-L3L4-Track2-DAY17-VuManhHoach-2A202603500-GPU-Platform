@@ -1,0 +1,40 @@
+# Design manifest: replace the example.invalid image with a built application.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-api
+  namespace: parcel-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: parcel-api}
+  template:
+    metadata:
+      labels: {app: parcel-api}
+    spec:
+      containers:
+        - name: api
+          image: registry.example.invalid/parcel/api:lab17
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: parcel-config}
+          resources:
+            requests: {cpu: "500m", memory: "256Mi"}
+            limits: {cpu: "1", memory: "512Mi"}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /livez, port: http}
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcel-api
+  namespace: parcel-lab
+spec:
+  selector: {app: parcel-api}
+  ports:
+    - {name: http, port: 80, targetPort: http}

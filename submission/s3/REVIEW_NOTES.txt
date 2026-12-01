@@ -1,0 +1,42 @@
+S3 TECHNICAL DRAFT — REVIEW REQUIRED
+
+User-selected application: parcel image classification.
+Assumptions prepared with Codex assistance: 100 camera streams at up to 20
+images/s, peak 2,000 rps, daily mean 500 rps, p95 SLO 200 ms.
+These are proposed design inputs, not measured customer traffic or confirmed
+student choices. Review and replace as appropriate before submission.
+
+Sizing is in design.yaml. API capacity and mean latency are assumptions.
+GPU capacity and benchmark cold start are copied exactly from results/s1.json.
+Benchmark cold start excludes node provisioning, image pull, network checkpoint
+download and production service startup. Test these separately for deployment.
+S1 batch p95 is model-call timing per batch, not request end-to-end p95.
+S2 simulation waits are educational queue results, not production latency.
+
+There are four YAML manifest files. They describe application contracts.
+They have NOT been deployed or tested on a Kubernetes cluster.
+Before deployment, implement and build the two example.invalid image references,
+provision the durable broker, populate and verify the checkpoint PVC, select a
+matching storage class and T4 node pool, install the NVIDIA device plugin and
+external metrics adapter, and provide metric exporters.
+/readyz must check successful model load and GPU warm-up in the real application;
+YAML alone cannot implement that behavior.
+One minimum GPU allows cold-start and update downtime. Two peak GPUs do not
+provide N+1 capacity at the assumed peak. Broker fault tolerance is not deployed
+by these files. Protect deadlines and use manual sorting when inference fails.
+
+Cost is GPU-only. $0.35/GPU-hour was checked against Google's published price
+page; VM, CPU/RAM, broker, storage, network and cluster charges are excluded.
+Source: https://cloud.google.com/products/compute/gpus-pricing?hl=en
+Probe reference: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+The price and calculation are a design estimate, not a spending recommendation.
+
+Missing personal artifacts: OPTIMISE.md, FINDINGS.md, an actual DESIGN explanation,
+and completed individual report. RULES.md requires student authorship of these.
+Run python submission/verify_evidence.py for measured values and hash checks.
+Do not backdate commits, rewrite predictions, edit result JSON, or claim an
+after-the-fact code snapshot was a commit made before its original measurement.
+
+Windows checker caveat: glob DESIGN* is case-insensitive and matches design.yaml.
+Thus a passing "a DESIGN file" check is not proof of a written explanation.
+Do not alter the frozen checker to hide this limitation.
