@@ -1,5 +1,5 @@
 # Technical draft prepared with Codex assistance. Student must review assumptions
-# and write the personal DESIGN explanation required by RULES.md.
+# and the AI-assisted DESIGN.md explanation under the authorship rule in RULES.md.
 # All load, service latency, API capacity and daily schedules below are assumptions,
 # not results of a deployed application benchmark.
 app:

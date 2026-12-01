@@ -31,8 +31,10 @@ Source: https://cloud.google.com/products/compute/gpus-pricing?hl=en
 Probe reference: https://kubernetes.io/docs/concepts/workloads/pods/probes/
 The price and calculation are a design estimate, not a spending recommendation.
 
-Missing personal artifacts: OPTIMISE.md, FINDINGS.md, an actual DESIGN explanation,
-and completed individual report. RULES.md requires student authorship of these.
+OPTIMISE.md, FINDINGS.md, DESIGN.md and the individual report now contain
+AI-assisted technical drafts, with authorship and assumptions disclosed.
+RULES.md requires student authorship: review and rewrite from understanding
+before submission. Their existence is not proof of compliance with that rule.
 Run python submission/verify_evidence.py for measured values and hash checks.
 Do not backdate commits, rewrite predictions, edit result JSON, or claim an
 after-the-fact code snapshot was a commit made before its original measurement.
