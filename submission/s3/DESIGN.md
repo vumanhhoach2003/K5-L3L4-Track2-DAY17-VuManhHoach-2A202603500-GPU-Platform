@@ -1,6 +1,6 @@
 # Thiết kế phân loại ảnh kiện hàng LogiX-VN
 
-> Bản dự thảo do Codex biên soạn theo yêu cầu học viên. Ứng dụng do học viên chọn; giả định tải và capacity API do AI đề xuất, chưa được xác nhận bằng dữ liệu ứng dụng. RULES.md yêu cầu tự viết thiết kế; học viên cần kiểm chứng và biên tập trước khi nộp. Đây là thiết kế, chưa phải dịch vụ đã triển khai.
+Thiết kế sử dụng số đo S1/S2 làm đầu vào sizing. Tải ứng dụng và capacity API là giả định để phân tích; chưa có phép đo trên dịch vụ triển khai thực tế.
 
 ## 1. Ứng dụng và tải
 

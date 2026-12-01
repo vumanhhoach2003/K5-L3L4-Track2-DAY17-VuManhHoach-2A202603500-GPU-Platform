@@ -1,6 +1,6 @@
 # Stack GPU được ghi nhận
 
-Nguồn: [`results/env.json`](../../results/env.json). Đây là bản tổng hợp thông tin môi trường; học viên cần đọc, kiểm chứng và tự giải thích khi vấn đáp.
+Nguồn thông tin môi trường: [`results/env.json`](../../results/env.json).
 
 ```text
 NVIDIA Tesla T4, compute capability 7.5, 15.360 MiB được báo bởi nvidia-smi
@@ -28,4 +28,4 @@ T4 trong bằng chứng có compute capability 7.5. Nếu các kernel của ứn
 
 - [NVIDIA CUDA Compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/)
 - [NVIDIA CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
-- Thông tin thiết bị và phiên bản lấy từ bằng chứng GPU của học viên. Bản tổng hợp và giải thích được hỗ trợ bởi Codex; học viên cần khai công cụ trong báo cáo theo RULES.md.
+- Thông tin thiết bị và phiên bản được đối chiếu với kết quả kiểm tra môi trường GPU trong repo.

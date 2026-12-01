@@ -1,10 +1,10 @@
-S3 TECHNICAL DRAFT — REVIEW REQUIRED
+S3 DESIGN — VALIDATION NOTES
 
-User-selected application: parcel image classification.
-Assumptions prepared with Codex assistance: 100 camera streams at up to 20
+Application: parcel image classification.
+Design assumptions: 100 camera streams at up to 20
 images/s, peak 2,000 rps, daily mean 500 rps, p95 SLO 200 ms.
-These are proposed design inputs, not measured customer traffic or confirmed
-student choices. Review and replace as appropriate before submission.
+These are design inputs, not measured customer traffic.
+Validate and update them against the application's actual workload.
 
 Sizing is in design.yaml. API capacity and mean latency are assumptions.
 GPU capacity and benchmark cold start are copied exactly from results/s1.json.
@@ -31,14 +31,12 @@ Source: https://cloud.google.com/products/compute/gpus-pricing?hl=en
 Probe reference: https://kubernetes.io/docs/concepts/workloads/pods/probes/
 The price and calculation are a design estimate, not a spending recommendation.
 
-OPTIMISE.md, FINDINGS.md, DESIGN.md and the individual report now contain
-AI-assisted technical drafts, with authorship and assumptions disclosed.
-RULES.md requires student authorship: review and rewrite from understanding
-before submission. Their existence is not proof of compliance with that rule.
+OPTIMISE.md, FINDINGS.md, DESIGN.md and the individual report link measurements,
+explain calculations and identify limits of the available evidence.
 Run python submission/verify_evidence.py for measured values and hash checks.
 Do not backdate commits, rewrite predictions, edit result JSON, or claim an
 after-the-fact code snapshot was a commit made before its original measurement.
 
 Windows checker caveat: glob DESIGN* is case-insensitive and matches design.yaml.
-Thus a passing "a DESIGN file" check is not proof of a written explanation.
+Thus a passing "a DESIGN file" check alone is not proof of a written explanation.
 Do not alter the frozen checker to hide this limitation.

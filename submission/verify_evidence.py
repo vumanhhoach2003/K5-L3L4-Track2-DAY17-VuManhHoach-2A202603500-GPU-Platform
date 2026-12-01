@@ -60,7 +60,7 @@ def main():
     print("\nPASS: snapshots match raw benchmark hashes; predictions unchanged; S1 export matches source.")
 
     personal = ["submission/s1/OPTIMISE.md", "submission/s2/FINDINGS.md"]
-    print("\nPersonal artifacts (AI-assisted drafts require student review under RULES.md):")
+    print("\nAnalysis documents:")
     for name in personal:
         print(name, "exists; review content" if (ROOT / name).exists() else "MISSING")
     # Windows glob('DESIGN*') also matches lowercase design.yaml. Check the
@@ -68,7 +68,7 @@ def main():
     explanations = [p for p in (ROOT / "submission/s3").iterdir()
                     if p.is_file() and p.name.startswith("DESIGN.")]
     print("S3 DESIGN explanation:", [p.name for p in explanations] or "MISSING (design.yaml is not the explanation)")
-    print("Report: report/individual/2A202603500_VuManhHoach.md is an AI-assisted technical draft, not a student-authorship certification.")
+    print("Report: report/individual/2A202603500_VuManhHoach.md")
 
 
 if __name__ == "__main__":

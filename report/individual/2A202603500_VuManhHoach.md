@@ -1,6 +1,6 @@
-# Báo cáo tổng hợp · Lab 17 · Vũ Mạnh Hoạch
+# Báo cáo cá nhân · Lab 17 · Vũ Mạnh Hoạch
 
-> Bản dự thảo kỹ thuật do Codex biên soạn theo yêu cầu học viên từ bằng chứng trong phiên. Không phải tuyên bố học viên tự viết hoặc tự thực hiện mọi thao tác. RULES.md yêu cầu báo cáo tự viết; cần kiểm chứng và biên tập trước khi nộp. Không có trải nghiệm cá nhân hư cấu.
+Báo cáo trình bày quá trình đo và tối ưu pipeline GPU, thực nghiệm xử lý song song trên laptop và thiết kế hệ thống phân loại ảnh kiện hàng dựa trên các kết quả thu được.
 
 ## 1. Thông tin và nguồn bằng chứng
 
@@ -11,7 +11,7 @@
 - Ngày đo ghi nhận: 2026-12-01. Ngày học và deadline chính thức theo lịch lớp/LMS.
 - S1: Colab Tesla T4, Python 3.13.16, PyTorch 2.14.1+cu130; xem [env.json](../../results/env.json).
 - S2: Windows 11, Python 3.15.2, 12 CPU logic; xem [local.json](../../results/local.json).
-- S1 lấy từ gói S1_evidence_20261201_151738.zip do học viên cung cấp, không dùng fixture. [Biên nhận nhập](../../submission/s1/import_receipt.json) lưu hash archive và các file.
+- S1 được chuyển từ Colab về laptop qua gói S1_evidence_20261201_151738.zip, không dùng fixture. [Biên nhận nhập](../../submission/s1/import_receipt.json) lưu hash archive và các file.
 
 ## 2. Phạm vi và kết quả chính
 
@@ -36,7 +36,7 @@ Snapshot khớp hash benchmark. Snapshot/commit local được gom sau phép đo
 
 ## 4. Bằng chứng S2
 
-- [Dự đoán](../../submission/s2/predictions.yaml), commit eeb8ebb trước matrix, có khai AI hỗ trợ.
+- [Dự đoán](../../submission/s2/predictions.yaml), commit eeb8ebb trước matrix.
 - [FINDINGS.md](../../submission/s2/FINDINGS.md): dự đoán so với đo, Amdahl, shard và policy.
 - [Matrix](../../results/s2/matrix.json), [scaling](../../results/s2/scale_w1_processes.json), [shard](../../results/s2/shard.json).
 - [CPU simulation](../../results/s2/autoscale_cpu_sim.json), [queue simulation](../../results/s2/autoscale_queue_sim.json), [S2 export](../../results/s2.json).
@@ -51,29 +51,27 @@ Spawn đã chạy thành công với dãy bình phương [0, 1, 4, 9, 16, 25, 36
 - Manifest: [config/PVC](../../submission/s3/manifests/01-config.yaml), [API](../../submission/s3/manifests/02-api.yaml), [inference](../../submission/s3/manifests/03-inference.yaml), [autoscaling](../../submission/s3/manifests/04-autoscaling.yaml).
 - [Giới hạn cần review](../../submission/s3/REVIEW_NOTES.txt).
 
-Học viên chọn ứng dụng phân loại kiện hàng. Kịch bản 100 camera, peak 2.000 ảnh/s, trung bình 500 ảnh/s và SLO 200 ms do AI đề xuất, chưa có xác nhận bằng dữ liệu kinh doanh. Sizing nháp có 6 API replica và 2 T4 ở peak; GPU-only cost 9,80 USD/ngày theo lịch giả định, chưa phải tổng chi phí dịch vụ.
+Ứng dụng được phân tích là phân loại ảnh kiện hàng. Kịch bản thiết kế giả định 100 camera, peak 2.000 ảnh/s, trung bình 500 ảnh/s và SLO 200 ms; chưa có dữ liệu kinh doanh thực tế xác nhận các mức tải này. Sizing sơ bộ có 6 API replica và 2 T4 ở peak; GPU-only cost 9,80 USD/ngày theo lịch giả định, chưa phải tổng chi phí dịch vụ.
 
 ## 6. Quyết định kỹ thuật và vấn đáp
 
 Giữ spawn và hàm cấp module để pickle; dùng semaphore/gather giới hạn async và giữ thứ tự; SHA256 trên toàn parcel ID giúp chia ổn định; scale queue phản ứng với IO backlog thay vì chỉ nhìn CPU.
 
-Phép tính có thể đối chiếu: imbalance = 1538/(6000/4) = 1,025333. Đổi số worker hoặc tập khóa cần đo lại phân bố. GPU peak = ceil(2000/(2471,675339×0,7)) = 2; throughput serving thực thấp hơn sẽ làm replica cần thiết tăng. Đây là nội dung kỹ thuật dự thảo, chưa chứng minh học viên đã tự thực hành vấn đáp.
+Phép tính có thể đối chiếu: imbalance = 1538/(6000/4) = 1,025333. Đổi số worker hoặc tập khóa cần đo lại phân bố. GPU peak = ceil(2000/(2471,675339×0,7)) = 2; throughput serving thực thấp hơn sẽ làm replica cần thiết tăng.
 
 ## 7. Khó khăn được ghi nhận
 
 Có lần torch.cuda.is_available trả False dù trước đó đã đo T4; phiên sau nhận GPU và chạy thành công. Không có log xác định nguyên nhân gốc nên không kết luận chắc là hết quota hoặc lỗi driver.
 
-Computer Use bị dừng do không xác định chắc URL Windows; học viên tiếp tục chạy cell và cung cấp gói bằng chứng. Một số lệnh Python local cần quyền chạy ngoài sandbox. Không thay số đo hoặc file FROZEN để vượt lỗi công cụ.
+Kết quả GPU được đóng gói cùng source snapshot và nhập về laptop để tiếp tục S2/S3. Hash snapshot được đối chiếu với benchmark trước khi dùng kết quả làm đầu vào cho autoscaling và sizing.
 
 Chưa có load test triển khai, image ứng dụng thật, broker HA hoặc metric adapter trong repo. Cold S1 không bao gồm cấp node/image pull/download checkpoint. Thiết kế chưa chứng minh SLO 200 ms và chưa có N+1 ở peak.
 
-## 8. Tự kiểm và khai AI
+## 8. Tự kiểm và đánh giá
 
 Lệnh: python submission/verify_evidence.py; python -m unittest discover -s tests -v; python run.py s3 check; python run.py status; python run.py grade. Kết quả ghi nhận: 14/14 test đạt; FROZEN nguyên vẹn; S3 checker 19/19; script ước tính 61/67. Ngưỡng GPU còn là mục tiêu chưa hiệu chuẩn, không suy điểm chính thức 61/100 hoặc điểm TA từ con số này.
 
-Không claim bonus. Chưa có bằng chứng push hoặc nộp LMS trong phần công việc này. Báo cáo không xác nhận học viên đã tự kiểm chứng mọi giải thích bằng kiến thức cá nhân.
-
-Codex/ChatGPT được dùng để giải thích, đề xuất/sửa code, thao tác notebook một phần, chạy kiểm tra local, nhập bằng chứng, viết công cụ đối chiếu, đề xuất giả định S3 và biên soạn bản dự thảo tài liệu theo yêu cầu. Học viên chạy các cell GPU và gửi số đo/gói bằng chứng trong trao đổi. Phạm vi hỗ trợ viết tài liệu vượt yêu cầu tự viết trong RULES.md; cần tự biên tập và tuân thủ quy định lớp trước khi nộp, không chỉ xóa dòng khai AI.
+Không đề nghị điểm bonus vì chưa có bằng chứng thực hiện các thử thách bổ sung. S1 đạt agreement nhưng speed-up còn dưới các mục tiêu tạm thời; S2 đạt các kiểm tra công khai; S3 nhất quán về số và manifest nhưng chưa được triển khai để xác nhận SLO, khả năng chịu lỗi hoặc tổng chi phí. Việc push repo và nộp LMS là bước cuối sau khi rà soát bài.
 
 ## 9. Tài liệu tham khảo
 

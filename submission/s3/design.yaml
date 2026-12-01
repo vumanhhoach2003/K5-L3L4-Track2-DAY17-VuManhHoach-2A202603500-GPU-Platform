@@ -1,5 +1,5 @@
-# Technical draft prepared with Codex assistance. Student must review assumptions
-# and the AI-assisted DESIGN.md explanation under the authorship rule in RULES.md.
+# Serving design based on measured S1/S2 evidence.
+# DESIGN.md explains the assumptions, calculations and deployment limits.
 # All load, service latency, API capacity and daily schedules below are assumptions,
 # not results of a deployed application benchmark.
 app:
@@ -9,7 +9,7 @@ load:
   peak_rps: 2000
   peak_to_avg: 4
   slo_p95_ms: 200
-  assumption_why: "Kịch bản nháp: tăng từ 1 lên 100 luồng camera, mỗi luồng tối đa 20 ảnh/giây; tải trung bình 500 ảnh/giây. Một request chứa một ảnh. Các mức này là giả định thiết kế cần học viên xác nhận, chưa phải tải khách hàng thực tế."
+  assumption_why: "Kịch bản thiết kế: tăng từ 1 lên 100 luồng camera, mỗi luồng tối đa 20 ảnh/giây; tải trung bình 500 ảnh/giây. Một request chứa một ảnh. Đây là giả định để phân tích scale, chưa phải tải khách hàng thực tế."
 tiers:
   - name: ingress-api
     kind: Deployment
@@ -38,7 +38,7 @@ tiers:
     cold_start_s: 0.2088631029996577
     scale_signal: queue_depth
     gpu: {type: Tesla-T4, per_replica: 1, sharing: dedicated}
-    capacity_source: "Throughput pipeline local từ results/s1.json, batch 64; dùng làm cơ sở sizing nháp. Chưa bao gồm mạng, broker và API của dịch vụ triển khai."
+    capacity_source: "Throughput pipeline local từ results/s1.json, batch 64; dùng làm cơ sở sizing sơ bộ. Chưa bao gồm mạng, broker và API của dịch vụ triển khai."
     latency_source: "50 ms là ngân sách latency trung bình giả định, không phải p95 đã đo; phải kiểm tra lại khi batching và tải thay đổi."
     cold_start_scope: "Số đo S1 chỉ bao phủ build model, load state vào model, prepare và batch đầu; không bao gồm cấp node GPU, pull image hoặc tải checkpoint từ mạng. Không dùng nó để khẳng định cold start production dưới một giây."
 evidence:

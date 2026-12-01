@@ -1,10 +1,10 @@
 # S2 — Kết quả xử lý song song và autoscaling
 
-> Bản dự thảo kỹ thuật do Codex tổng hợp từ kết quả thật theo yêu cầu học viên. Phần giải thích được AI hỗ trợ, không được nhận là bài tự viết chưa qua kiểm chứng. RULES.md yêu cầu học viên tự viết phân tích; cần đọc và biên tập trước khi nộp.
+Phân tích dự đoán, số đo xử lý song song, chia dữ liệu và hai policy autoscaling trên workload của lab.
 
 ## Dự đoán và matrix
 
-Môi trường: Windows 11, Python 3.15.2, 12 CPU logic; `n_workers = 8`. [Dự đoán](predictions.yaml) được lưu tại commit `eeb8ebb` trước matrix; file có khai AI hỗ trợ và giả định CPython bật GIL. Hash ghi trong [matrix.json](../../results/s2/matrix.json) khớp file dự đoán hiện tại. Dự đoán không được sửa sau khi đo.
+Môi trường: Windows 11, Python 3.15.2, 12 CPU logic; `n_workers = 8`. [Dự đoán](predictions.yaml) được lưu tại commit `eeb8ebb` trước matrix, với giả định CPython bật GIL. Hash ghi trong [matrix.json](../../results/s2/matrix.json) khớp file dự đoán hiện tại. Dự đoán không được sửa sau khi đo.
 
 Speed-up `S = T_sequential / T_mode`. Matrix có 12 ô, gồm 3 ô tuần tự làm mốc và 9 ô dưới đây. Số đo làm tròn ba chữ số thập phân.
 

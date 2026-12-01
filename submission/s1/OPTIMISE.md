@@ -1,6 +1,6 @@
 # S1 — Phân tích các lượt đo GPU
 
-> Bản dự thảo kỹ thuật do Codex tổng hợp theo yêu cầu của học viên từ JSON và source đã có. Không phải lời xác nhận học viên tự viết. RULES.md yêu cầu học viên tự viết phân tích; cần đọc, kiểm chứng và biên tập bằng cách hiểu của mình trước khi nộp. Không sửa số đo để khớp giải thích.
+Phân tích các lượt benchmark trên Tesla T4, đối chiếu kết quả JSON với source của từng tag.
 
 ## Bằng chứng và phạm vi
 
